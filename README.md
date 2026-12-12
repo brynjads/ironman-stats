@@ -1,6 +1,6 @@
 # Ironman Race Explorer
 
-Interactive charts of the fastest overall / swim / bike / run times per race vs. number of participants.
+Interactive charts of the best or average overall / swim / bike / run times per race, for all athletes, men or women: against number of participants, as a ranking, or as a yearly trend.
 
 ## Publish on GitHub Pages
 1. Create a new GitHub repository (e.g. `ironman-explorer`).
@@ -9,4 +9,4 @@ Interactive charts of the fastest overall / swim / bike / run times per race vs.
 4. After a minute the site is live at `https://<your-username>.github.io/ironman-explorer/`.
 
 ## Updating the data
-`python3 build_data.py IM_data_from_2010.csv` regenerates `data.js` (needs `pandas`). Commit the new file.
+`python3 build_data.py` regenerates `data.js` (needs `pandas`). It reads `../IM_data_from_2010.csv` by default (the CSV lives in the parent `Projects` folder, since it is too large for GitHub); pass another path as an argument to override. Commit the new `data.js`.
