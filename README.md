@@ -1,6 +1,6 @@
 # Ironman Race Explorer
 
-Interactive charts of overall / swim / bike / run times per race (best, average, top 5% or 10% average, or the top 5% or 10% cutoff, i.e. the time needed to make it), for all athletes, men, women or any age group: against number of participants, as a ranking, or as a yearly trend.
+Interactive charts of overall / swim / bike / run times per race (best, average, top 5% or 10% average, or the time needed to make the top 5% or 10%), for all athletes, men, women or any age group, and for races in any continent or country: against number of participants, as a ranking, or as a yearly trend.
 
 ## Publish on GitHub Pages
 1. Create a new GitHub repository (e.g. `ironman-explorer`).
@@ -12,5 +12,6 @@ Interactive charts of overall / swim / bike / run times per race (best, average,
 `python3 build_data.py` regenerates `data.js` (race list) and `data/<group>.js` (one file per group: All, Men, Women and each age group, loaded by the page when picked); it needs `pandas`. It reads `../IM_data_from_2010.csv` by default (the CSV lives in the parent `Projects` folder, since it is too large for GitHub); pass another path as an argument to override. Commit the new `data.js` and the `data/` folder.
 
 ## Statistics
-- Top 5% / 10% averages and cutoffs are of each group's counted athletes in that race (rounded up, so at least one athlete). Averages, top-% values and cutoffs need at least 20 athletes (10 for an age group) and half of the group's finishers.
+- Top 5% / 10% averages and "time to make top 5% / 10%" (the slowest time still inside the top 5% / 10%, i.e. the 5th / 10th percentile of times) are of each group's counted athletes in that race (rounded up, so at least one athlete). Averages, top-% values and cutoffs need at least 20 athletes (10 for an age group) and half of the group's finishers.
 - Age groups come from the division column: pros, the 5-year bands, and 80+ (80-84, 85-89 and so on merged). Catch-all divisions such as M70+, plus para and relay entries, are left out of the age groups.
+- Race location (where the race is held) comes from `race_locations.csv`: each row maps a race series, or a single race_id for championships that move venue, to a country; the build script assigns continents. Central America and the Caribbean count as North America. Add a row there when a new series appears (the build prints `no location for ...`).
